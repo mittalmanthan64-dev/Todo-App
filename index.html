@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOURDAY &mdash; Your daily planner</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://kit.fontawesome.com/58d20e7f9a.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="main">
+        <header class="topbar">
+            <div class="name">
+                <span class="logo"> <i class="fa-solid fa-check"></i> </span>Daylist
+            </div>
+
+            <div class="top-right">
+                <span id="topDate"></span>
+                <button class="theme-toggle" title="Switch Theme" type="button" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i> <span>Dark</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="nav-label">MAIN MENU</div>
+
+                <button class="nav" data-view="dashboard">
+                    <i class="fa-solid fa-house"></i>Dashboard
+                </button>
+
+                <button class="nav" data-view="tasks">
+                    <i class="fa-solid fa-list-check"></i>My Tasks
+                    <span class="count" id="navPending"> 0 </span>
+                </button>
+
+                <button class="nav" data-view="myday">
+                    <i class="fa-brands fa-slack"></i>My Day
+                </button>
+
+                <button class="nav" data-view="focus">
+                    <i class="fa-solid fa-bullseye"></i> Focus Timer
+                </button>
+
+                <button class="nav" data-view="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i> History
+                </button>
+            </aside>
+
+            <main class="content">
+                <section class="view active" id="view-dashboard">
+                    <div class="welcome">
+                        <div>
+                            <div class="overview">YOUR OVERVIEW</div>
+                            <h1 id="greeting">Good Day</h1>
+                            <p id="welcomeDate"></p>
+                        </div>
+                        <span class="today-chip" id="dashToday">Today</span>
+                    </div>
+
+                    <div class="stats">
+                        <div class="panel stat">
+                            <div class="stat-head">
+                                All Tasks
+                                <span class="stat-icon">
+                                    <i class="fa-solid fa-clipboard-list"></i>
+                                </span>
+                            </div>
+                            <strong id="statAll">0</strong>
+                            <small>in your planner</small>
+                        </div>
+                        <div class="panel stat">
+                            <div class="stat-head">
+                                Pending
+                                <span class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></span>
+                            </div>
+                            <strong id="statPending">0</strong>
+                            <small>ready when you are</small>
+                        </div>
+                        <div class="panel stat">
+                            <div class="stat-head">
+                                Completed
+                                <span class="stat-icon"><i class="fa-solid fa-square-check"></i></span>
+                            </div>
+                            <strong id="statDone">0</strong>
+                            <small id="doneCaption">great progress</small>
+                        </div>
+                        <div class="panel stat">
+                            <div class="stat-head">
+                                Overdue
+                                <span class="stat-icon"><i class="fa-solid fa-circle-exclamation"></i></span>
+                            </div>
+                            <strong id="statOverdue">0</strong>
+                            <small>past due and unfinished</small>
+                        </div>
+                    </div>
+
+                    <div class="insight-grid">
+                        <div class="panel progress">
+                            <div>
+                                <div class="overview">Your Progress</div>
+                                <h2>Every Step Counts</h2>
+                                <p id="progressCaption">No tasks yet</p>
+                                <div class="streak-pill">
+                                    <span class="streak-spark">
+                                        <span>&#11088;</span>
+                                    </span>
+                                    <span id="streakValue">No Streak</span>
+                                </div>
+                            </div>
+                            <div class="ring" id="progressRing"><strong id="progressValue">0%</strong></div>
+                        </div>
+                        <div class="panel priorities">
+                            <div class="panel-title">
+                                <div>
+                                    <div class="overview">Workload Balance</div>
+                                    <h2>Pending by priority</h2>
+                                </div>
+                                <span class="priority-count" id="priorityTotal">No tasks</span>
+                            </div>
+                            <div class="priority-row">
+                                <div class="prio-name">
+                                    <span><i class="priority-dot high"></i>High</span>
+                                    <strong id="priorityHighCount">0</strong>
+                                </div>
+                                <div class="priority-bar"><span class="prio-fill high" id="priorityHighFill"></span></div>
+                            </div>
+                            <div class="priority-row">
+                                <div class="prio-name">
+                                    <span><i class="priority-dot normal"></i>Normal</span>
+                                    <strong id="priorityNormalCount">0</strong>
+                                </div>
+                                <div class="priority-bar"><span class="prio-fill normal" id="priorityNormalFill"></span></div>
+                            </div>
+                            <div class="priority-row">
+                                <div class="prio-name">
+                                    <span><i class="priority-dot low"></i>Low</span>
+                                    <strong id="priorityLowCount">0</strong>
+                                </div>
+                                <div class="priority-bar"><span class="prio-fill low" id="priorityLowFill"></span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel week-panel">
+                        <div class="panel-title tabbar">
+                            <button class="tab-btn" id="tabFocus" data-tab="focus">Today's Focus</button>
+                            <button class="tab-btn" id="tabWeek" data-tab="week">This Week</button>
+                        </div>
+                        <div class="tab-panel" id="focusTab">
+                            <div class="panel-title">
+                                <h2>Today's Focus</h2>
+                                <button class="link-btn" data-goto="tasks">View Tasks</button>
+                            </div>
+                            <div id="focusList"></div>
+                        </div>
+                        <div class="tab-panel" id="weekTab" hidden>
+                            <div class="panel-title">
+                                <h2>This Week</h2>
+                                <span>Completed</span>
+                            </div>
+                            <div class="week-summary" id="weekSummary"></div>
+                            <div class="week-agenda" id="weekAgenda"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="dash-grid dash-grid-last">
+                        <div class="panel">
+                            <div class="panel-title">
+                                <h2>Upcoming & Reminders</h2>
+                                <button class="link-btn" data-goto="tasks">
+                                    Add Task
+                                </button>
+                            </div>
+                            <div id="upcomingList"></div>
+
+                        </div>
+                        <div class="panel">
+                            <div class="panel-title">
+                                <h2>Quick Calendar</h2>
+                            </div>
+                            <div class="cal-head">
+                                <span class="month" id="monthLabel"></span>
+                                <div class="cal-nav">
+                                    <button id="prevMonth">
+                                        <i class="fa-solid fa-caret-left"></i>
+                                    </button>
+                                    <button id="nextMonth">
+                                        <i class="fa-solid fa-caret-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="weekdays">
+                                <span>Su</span>
+                                <span>Mo</span>
+                                <span>Tu</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                            </div>
+                            <div class="days" id="calendarDays">
+                            </div>
+                            <div class="divider">
+                            </div>
+                            <div class="agenda-title" id="agendaTitle">
+                            </div>
+                            <div id="agenda">
+                                <div class="agenda-item" style="color:#778078">No tasks Scheduled</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="view" hidden="" id="view-tasks">
+                    <div class="welcome">
+                        <div>
+                            <div class="overview">
+                                Stay on Track
+                            </div>
+                            <h1>My tasks</h1>
+
+                        </div>
+                        <span class="today-chip" id="taskSummary">
+                            0 pending
+                        </span>
+                    </div>
+                    <div class="panel task-panel" >
+                        <form id="addForm">
+                            <div class="task-tools">
+                                <input type="text" id="taskInput" required=""/>
+                                <select  id="priorityInput">
+                                    <option value="normal">Normal priority</option>
+                                    <option value="high">High priority</option>
+                                    <option value="low">Low priority</option>
+                                </select>
+                                <button class="add-btn">Add task</button>
+                            </div>
+                            <div class="task-options">
+                                <label for="categoryInput">List</label>
+                                <select id="categoryInput" class="date-input">
+                                    <option>Personal</option>
+                                    <option>Study</option>
+                                    <option>Work</option>
+                                    <option>Home</option>
+                                </select>
+                                <label for="repeatInput">Repeat</label>
+                                <select id="repeatInput" class="date-input">
+                                    <option value="none">Never</option>
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                                <label for="notesInput">Notes</label>
+                                <input type="text" class="date-input" id="notesInput"/>
+                                <label for="dateInput">Due Date</label>
+                                <input type="date" class="date-input" id="dateInput"/>
+                                <label for="reminderInput">Reminder</label>
+                                <input type="datetime-local" class="date-input" id="reminderInput"/>
+                                <button class="link-btn" id="enableAlerts" type="button">Enable alerts</button>
+                            </div>
+                        </form>
+                        <div class="reminder-tip">
+                            Reminders appear as browser notifications while this page is open. Allow notifications using
+                            "Enable alerts".
+                        </div>
+                        <div class="task-tools extra-tools">
+                            <input  id="taskSearch" type="search" placeholder="search"/>
+                            <select  id="categoryFilter">
+                                <option value="all">All lists</option>
+                                <option>Personal</option>
+                                <option>Work</option>
+                                <option>Study</option>
+                                <option>Home</option>
+                            </select>
+                        </div>
+                        <div class="data-tools">
+                            <button class="link-btn" id="exportData">Download Backup</button>
+                            <label for="importData" class="link-btn import-label">Restore backup</label>
+
+                            <input type="file" hidden="" id="importData" accept="application/json,.json"/>
+                            <label for="saveOnDevice" class="save-option">
+                                <input type="checkbox" checked="" id="saveOnDevice">
+                                <span>Save on this device</span>
+                                <small>Tasks stay here after u refresh.</small>
+                            </label>
+                        </div>
+                        <div class="filterbar filterbar-extra">
+                            <button class="filter active" data-filter="all">All tasks
+                            </button>
+                            <button class="filter" data-filter="pending">Pending
+                            </button>
+                            <button class="filter" data-filter="overdue">Overdue</button>
+                            <button class="filter" data-filter="completed">Completed
+                            </button>
+                        </div>
+                        <ul class="task-list" id="taskList">
+                            <li class="empty">No matching tasks.Try another search or add a task</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section class="view" hidden="" id="view-myday">
+                    <div class="welcome">
+                        <div>
+                            <div class="overview">
+                                One Day at a time
+                            </div>
+                            <h1>My Day</h1>
+                        </div>
+                        <span class="today-chip" id="myDayDate"></span>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h2>Today's focus list</h2>
+                            <button class="link-btn" id="suggestTasks">Suggest tasks</button>
+
+                        </div>
+                        <div id="myDayList">
+                            <div class="empty">Your My Day list is clear.Use Suggest tasks to pick some</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="view" id="view-focus" hidden="">
+                    <div class="welcome">
+                        <div>
+                            <div class="overview">Make space to concentrate</div>
+                            <h1>Focus timer</h1>
+                        </div>
+                        
+                    </div>
+                    <div class="panel focus-timer">
+                        <div class="timer-mode">
+                            <button class="filter active" data-minutes="25">Focus 25 min</button>
+                            <button class="filter" data-minutes="5">Short break 5 min</button>
+                        </div>
+                        <div class="timer-time" id="timerDisplay">25:00</div>
+                        <div class="timer-ctrl">
+                            <button class="add-btn" id="timerStart">Start</button>
+                            <button class="filter" id="timerReset">Reset</button>
+                        </div>
+                        <p class="timer-note" id="timerCaption">
+                            Choose one task and begin.
+                        </p>
+                    </div>
+                </section>
+                <section class="view" id="view-history" hidden="">
+                    <div class="welcome">
+                        <div>
+                            <div class="overview">Look back</div>
+                            <h1>Past Records</h1>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-title">
+                            <h2>Your Activity</h2>
+                            <div class="hist-tools">
+                                <input type="search" id="historySearch" placeholder="search">
+                            </div>
+                        </div>
+                        <div id="historyList">
+                            <div class="empty">Your activity will appear here as you complete or change tasks.</div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
