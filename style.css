@@ -1172,4 +1172,187 @@ body.dark-theme #view-dashboard .dash-grid > .panel {
 
 
 
+body.dark-theme {
+    background: #171927;
+    color: #eaebf4;
+}
+
+body.dark-theme .sidebar,
+body.dark-theme .panel,
+body.dark-theme .welcome,
+body.dark-theme .progress,
+body.dark-theme .priorities,
+body.dark-theme .theme-toggle,
+body.dark-theme #view-dashboard .stat,
+body.dark-theme #view-dashboard .progress,
+body.dark-theme #view-dashboard .priorities,
+body.dark-theme #view-dashboard .dash-grid > .panel {
+    background: #222538;
+    border-color: #2c3047;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+    color: #eaebf4;
+}
+
+body.dark-theme .stat-icon,
+body.dark-theme .today-chip,
+body.dark-theme .day.today,
+body.dark-theme .filter.active,
+body.dark-theme .nav .count {
+    background: #31345a;
+    color: #999bff;
+}
+
+body.dark-theme .nav:hover,
+body.dark-theme .sidebar-note,
+body.dark-theme .prio-count,
+body.dark-theme .priority-count,
+body.dark-theme .priority-bar,
+body.dark-theme .icon-btn:hover,
+body.dark-theme .day:hover,
+body.dark-theme .cal-nav button,
+body.dark-theme .category-tag {
+    background: #2a2f4b;
+}
+
+body.dark-theme .tabbar,
+body.dark-theme .week-summary,
+body.dark-theme .week-row,
+body.dark-theme .divider,
+body.dark-theme .history-day h3,
+body.dark-theme .hist-item,
+body.dark-theme .filterbar,
+body.dark-theme .task {
+    border-color: #2c3047;
+}
+
+body.dark-theme .nav,
+body.dark-theme .tab-btn,
+body.dark-theme .overview,
+body.dark-theme .welcome p,
+body.dark-theme .stat-head,
+body.dark-theme .stat small,
+body.dark-theme .prio-name,
+body.dark-theme .progress p,
+body.dark-theme .focus-date,
+body.dark-theme .focus-empty,
+body.dark-theme .empty,
+body.dark-theme .week-num,
+body.dark-theme .week-day,
+body.dark-theme .week-completed-label,
+body.dark-theme .task-options label,
+body.dark-theme .task-note,
+body.dark-theme .task-meta,
+body.dark-theme .icon-btn,
+body.dark-theme .weekdays,
+body.dark-theme .day.outside,
+body.dark-theme .agenda-item,
+body.dark-theme .save-option small,
+body.dark-theme .filter,
+body.dark-theme .subtasks li,
+body.dark-theme .hist-status,
+body.dark-theme .timer-note {
+    color: #a4aabf;
+}
+
+body.dark-theme .nav:hover,
+body.dark-theme .tab-btn:hover,
+body.dark-theme .prio-name strong,
+body.dark-theme .progress h2,
+body.dark-theme .priorities h2,
+body.dark-theme .panel-title h2,
+body.dark-theme .welcome h1,
+body.dark-theme .month,
+body.dark-theme .day,
+body.dark-theme .save-option,
+body.dark-theme .ring strong {
+    color: #eaebf4;
+}
+
+body.dark-theme .nav-active,
+body.dark-theme .tab-btn.active,
+body.dark-theme .week-bar,
+body.dark-theme .theme-toggle:hover,
+body.dark-theme .check:checked {
+    color: #999bff;
+}
+
+body.dark-theme .streak-pill,
+body.dark-theme .streak-spark,
+body.dark-theme .reminder-tip {
+    color: #f2a17c;
+}
+
+body.dark-theme .tab-btn.active::after {
+    background: #999bff;
+}
+
+body.dark-theme .week-bar {
+    background: #999bff;
+}
+
+body.dark-theme .week-col.today .week-bar {
+    background: #f2a17c;
+}
+
+body.dark-theme .streak-pill {
+    background: #3a2b25;
+}
+
+body.dark-theme .reminder-tip {
+    background: #2b2320;
+    border-color: #4a352c;
+}
+
+body.dark-theme .task-tools input,
+body.dark-theme .task-tools select,
+body.dark-theme .date-input,
+body.dark-theme .hist-tools input,
+body.dark-theme .extra-tools select {
+    background: #171927;
+    border-color: #2c3047;
+    color: #eaebf4;
+}
+
+body.dark-theme .task-tools input:focus,
+body.dark-theme .task-tools select:focus,
+body.dark-theme .date-input:focus,
+body.dark-theme .hist-tools input:focus,
+body.dark-theme .extra-tools select:focus {
+    outline-color: #4a51a8;
+    border-color: #999bff;
+}
+
+body.dark-theme .add-btn {
+    background: #999bff;
+    color: #171927;
+}
+
+body.dark-theme .add-btn:hover {
+    background: #7a80ee;
+}
+
+body.dark-theme .check:checked,
+body.dark-theme .day.selected {
+    background: #999bff;
+    border-color: #999bff;
+    color: #171927;
+}
+
+body.dark-theme .save-option input {
+    accent-color: #999bff;
+}
+
+body.dark-theme .ring {
+    border-color: #2a2f4b;
+}
+
+body.dark-theme .toast {
+    background: #eaebf4;
+    color: #171927;
+}
+
+
+
+
+
  
