@@ -23,7 +23,6 @@
     function setTheme(dark) {
     document.body.classList.toggle('dark-theme', dark);
 
-    // Font Awesome swaps the <i> for an <svg>, so rebuild the button and let the kit re-render it.
     const button = byId('themeToggle');
     button.innerHTML = '<i class="fa-solid ' + (dark ? 'fa-sun' : 'fa-moon') + '"></i> <span>' + (dark ? 'Light' : 'Dark') + '</span>';
 
